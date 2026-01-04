@@ -148,18 +148,22 @@ namespace HospitalAutomation
                         if (rol == "Admin")
                         {
                             AdminForm adminForm = new AdminForm();
+                            adminForm.FormClosed += (s, args) => this.Show();
                             adminForm.Show();
                         }
                         else if (rol == "Doktor")
                         {
                             DoktorForm doktorForm = new DoktorForm(kullaniciId);
+                            doktorForm.FormClosed += (s, args) => this.Show();
                             doktorForm.Show();
                         }
                         else if (rol == "Hasta")
                         {
                             HastaForm hastaForm = new HastaForm(kullaniciId);
+                            hastaForm.FormClosed += (s, args) => this.Show();
                             hastaForm.Show();
                         }
+
                     }
                 }
             }
@@ -172,5 +176,10 @@ namespace HospitalAutomation
             HastaKayitForm form = new HastaKayitForm();
             form.ShowDialog();
         }
+        private void LoginForm_FormClosed(object sender, FormClosedEventArgs e)
+        {
+            Application.Exit();
+        }
+
     }
 }

@@ -15,6 +15,8 @@ namespace HospitalAutomation
     public partial class DoktorForm : Form
     {
         private int _kullaniciId;
+        private int _seciliRandevuId = -1;
+
         public DoktorForm(int kullaniciId)
         {
             InitializeComponent();
@@ -126,6 +128,8 @@ namespace HospitalAutomation
                 gvDoktorRandevular.GetRowCellValue(e.FocusedRowHandle, "RandevuId")
             );
 
+            _seciliRandevuId = randevuId;
+
             HastaBilgileriniYukle(randevuId);
         }
 
@@ -168,5 +172,16 @@ namespace HospitalAutomation
             }
         }
 
+        private void btnYapayZekayaDanis_Click(object sender, EventArgs e)
+        {
+            if (_seciliRandevuId <= 0)
+            {
+                MessageBox.Show("Lütfen önce bir randevu seçiniz.");
+                return;
+            }
+
+            YapayZekaForm frm = new YapayZekaForm(_seciliRandevuId);
+            frm.ShowDialog();
+        }
     }
 }
